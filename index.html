@@ -1,1238 +1,281 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kasir & Gudang" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#111827" />
-  <title>Kasir, Gudang & Bahan Baku Pro</title>
-  <style>
-    :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --warning: #d97706;
-      --dark: #111827;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATO EXPERIMENTAL — Mixology & Experimental House</title>
+    <!-- Meta Tags untuk Preview Share di Instagram / TikTok / WhatsApp -->
+    <meta property="og:title" content="PLATO EXPERIMENTAL | Mixology & Experimental House">
+    <meta property="og:description" content="Eksplorasi rasa, fermentasi, dan mixology modern. Temukan eksperimen terbaru kami di sini.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts: Playfair Display (Klasik) & Space Grotesk (Modern/Industrial) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0e0e0e;
+            --surface-color: #181818;
+            --text-primary: #f4f4f0;
+            --text-secondary: #a0a09a;
+            --accent-color: #d4a373; /* Nuansa amber/cocktail */
+            --border-color: #2b2b2b;
+        }
 
-    /* LOGIN SCREEN */
-    #loginScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%);
-    }
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-    .login-card h2 { margin: 0 0 6px; font-size: 1.35rem; color: var(--dark); }
-    .login-card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--muted); }
-    .login-card label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-    .login-card input {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .login-error {
-      color: var(--danger);
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-      min-height: 18px;
-      font-weight: 500;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* APP LAYOUT */
-    #appScreen { display: none; }
-    header {
-      background: var(--dark);
-      color: white;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .header-top h1 { margin: 0; font-size: 1.1rem; }
-    .btn-logout {
-      background: #374151;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .btn-logout:hover { background: var(--danger); }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    nav button {
-      background: #1f2937;
-      color: #e5e7eb;
-      border: 1px solid #374151;
-      padding: 8px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.84rem;
-      white-space: nowrap;
-    }
-    nav button.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: white;
-    }
+        .container {
+            max-width: 680px; /* Pas untuk tampilan mobile & link-in-bio */
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
 
-    .container { max-width: 1180px; margin: 16px auto; padding: 0 14px 40px; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+        /* Header / Navigasi Sederhana */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-    .grid-pos { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .grid-pos { grid-template-columns: 1fr; } }
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .card h3 { margin: 0 0 10px; font-size: 1.02rem; }
+        .badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 20px;
+        }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 10px;
-    }
-    .product-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px;
-      cursor: pointer;
-      background: #fafafa;
-      transition: 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .product-item:hover { border-color: var(--primary); background: #eff6ff; }
-    .product-item.disabled { opacity: 0.55; cursor: not-allowed; background: #fef2f2; }
-    .product-item h4 { margin: 0 0 5px; font-size: 0.92rem; }
-    .price { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
-    .stock { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
-    .stock.low { color: var(--danger); font-weight: 700; }
-    .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-top: 6px;
-      align-self: flex-start;
-    }
+        /* Hero Section */
+        .hero {
+            padding: 48px 0 36px;
+            text-align: center;
+        }
 
-    input, select, button {
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button.btn-primary { background: var(--primary); color: white; border: none; }
-    button.btn-primary:hover { background: var(--primary-hover); }
-    button.btn-success { background: var(--success); color: white; border: none; }
-    button.btn-danger { background: var(--danger); color: white; border: none; }
-    button.btn-warning { background: var(--warning); color: white; border: none; }
-    button.btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; min-width: 540px; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f9fafb; font-weight: 700; }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto 28px;
+        }
 
-    .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
-    .form-row input, .form-row select { flex: 1; min-width: 140px; }
+        /* Tombol Utama & Social Link-in-Bio */
+        .action-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
-    .stat-box small { color: var(--muted); font-size: 0.78rem; }
-    .stat-box h2 { margin: 5px 0 0; font-size: 1.25rem; }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
 
-    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
-    .total-box { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--border); }
-    .search-box { width: 100%; margin-bottom: 12px; }
+        .btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
 
-    .recipe-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .recipe-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 7px;
-      margin: 4px 6px 4px 0;
-      font-size: 0.82rem;
-    }
-    .recipe-list-small { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
-    .help-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
-  </style>
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--bg-color);
+            border-color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* Section Menu / Eksperimen */
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .menu-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            transition: border-color 0.25s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .menu-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .menu-tag {
+            font-size: 0.72rem;
+            color: var(--accent-color);
+            letter-spacing: 0.5px;
+        }
+
+        .menu-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .menu-notes {
+            font-size: 0.75rem;
+            color: #777;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 8px;
+        }
+
+        /* Section Filosofi */
+        .manifesto {
+            padding: 28px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 48px;
+            background: linear-gradient(145deg, #161616 0%, #0e0e0e 100%);
+        }
+
+        .manifesto p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .manifesto span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- LAYAR LOGIN ADMIN -->
-  <div id="loginScreen">
-    <div class="login-card">
-      <h2>Login Admin</h2>
-      <p>Masukkan kode akses admin untuk membuka Kasir, Gudang & Bahan Baku.</p>
-      <form onsubmit="handleLogin(event)">
-        <label for="adminCodeInput">Kode Akses Admin</label>
-        <input type="password" id="adminCodeInput" placeholder="Masukkan kode admin..." autocomplete="current-password" required />
-        <div id="loginError" class="login-error"></div>
-        <button type="submit" class="btn-primary" style="width:100%; padding:11px;">Masuk ke Sistem</button>
-      </form>
-      <div style="margin-top:14px; font-size:0.78rem; color:var(--muted);">
-        Kode default awal: <strong>ADMIN123</strong> (bisa diganti di menu Pengaturan & Backup).
-      </div>
-    </div>
-  </div>
-
-  <!-- LAYAR APLIKASI UTAMA -->
-  <div id="appScreen">
-    <header>
-      <div class="header-top">
-        <h1>Kasir, Gudang & Bahan Baku</h1>
-        <button class="btn-logout" onclick="logoutAdmin()">Kunci / Keluar</button>
-      </div>
-      <nav>
-        <button class="active" onclick="showTab('kasir', this)">Kasir (POS)</button>
-        <button onclick="showTab('gudang', this)">Menu & Resep</button>
-        <button onclick="showTab('bahan', this)">Bahan Baku</button>
-        <button onclick="showTab('riwayat', this)">Riwayat & Laba</button>
-        <button onclick="showTab('pengaturan', this)">Kode & Backup</button>
-      </nav>
-    </header>
-
     <div class="container">
-      <!-- TAB KASIR -->
-      <div id="kasir" class="tab-content active">
-        <div class="grid-pos">
-          <div class="card">
-            <h3>Pilih Menu / Produk</h3>
-            <input type="text" id="searchPos" class="search-box" placeholder="Cari nama produk atau kode..." oninput="renderPosProducts()" />
-            <div id="posProductList" class="product-grid"></div>
-          </div>
-
-          <div class="card">
-            <h3>Keranjang</h3>
-            <div id="cartList"></div>
-            <div class="total-box">
-              <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:700;">
-                <span>Total:</span>
-                <span id="cartTotal">Rp 0</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--muted); margin-top:4px;">
-                <span>Estimasi HPP Bahan:</span>
-                <span id="cartEstCost">Rp 0</span>
-              </div>
-              <div style="margin-top:10px;">
-                <label style="display:block; font-size:0.85rem; font-weight:600;">Uang Bayar (Rp):</label>
-                <input type="number" id="payAmount" style="width:100%; margin-top:5px;" oninput="calcChange()" placeholder="Masukkan nominal bayar" />
-              </div>
-              <div style="display:flex; justify-content:space-between; margin-top:8px;">
-                <span>Kembalian:</span>
-                <strong id="changeAmount">Rp 0</strong>
-              </div>
-              <div style="display:flex; gap:8px; margin-top:14px;">
-                <button class="btn-success" style="flex:1;" onclick="checkout()">Bayar & Potong Stok</button>
-                <button class="btn-danger" onclick="clearCart()">Batal</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB MENU & RESEP -->
-      <div id="gudang" class="tab-content">
-        <div class="card">
-          <h3 id="formTitle">Tambah Produk / Menu Baru</h3>
-          <input type="hidden" id="editId" />
-          <div class="form-row">
-            <input type="text" id="prodCode" placeholder="Kode (mis: MNU01)" />
-            <input type="text" id="prodName" placeholder="Nama Menu / Produk" />
-            <input type="number" id="prodPrice" placeholder="Harga Jual (Rp)" />
-            <input type="number" id="prodStock" placeholder="Stok Produk Jadi" value="0" />
-            <input type="number" id="prodMinStock" placeholder="Batas Stok Tipis" value="5" />
-          </div>
-
-          <div class="recipe-box">
-            <strong>Resep / Bahan Baku Terpotong per 1 Porsi Terjual</strong>
-            <p style="margin:4px 0 10px; font-size:0.82rem; color:var(--muted);">
-              Tambahkan bahan baku beserta jumlah yang terpotong setiap 1 item ini terjual.
-            </p>
-            <div class="form-row" style="margin-bottom:8px;">
-              <select id="recipeIngSelect"></select>
-              <input type="number" step="any" id="recipeQtyInput" placeholder="Jumlah potong (mis: 100 atau 1)" />
-              <button type="button" class="btn-primary" onclick="addRecipeItem()">+ Tambah ke Resep</button>
-            </div>
-            <div id="currentRecipeList"></div>
-            <div style="margin-top:8px; font-size:0.85rem;">
-              Estimasi Modal Bahan per Porsi: <strong id="formEstCost">Rp 0</strong>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-success" onclick="saveProduct()">Simpan Produk</button>
-            <button type="button" onclick="resetProductForm()">Reset Form</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Daftar Menu & Stok Produk Jadi</h3>
-          <input type="text" id="searchWarehouse" class="search-box" placeholder="Cari produk..." oninput="renderWarehouse()" />
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kode</th>
-                  <th>Nama & Resep Bahan</th>
-                  <th>Harga Jual</th>
-                  <th>Stok Jadi</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="warehouseTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB BAHAN BAKU -->
-      <div id="bahan" class="tab-content">
-        <div class="card">
-          <h3 id="ingFormTitle">Tambah Bahan Baku</h3>
-          <input type="hidden" id="editIngId" />
-          <div class="form-row">
-            <input type="text" id="ingName" placeholder="Nama Bahan (mis: Kopi, Susu, Bun)" />
-            <input type="text" id="ingUnit" placeholder="Satuan (gr, ml, pcs)" value="gr" />
-            <input type="number" step="any" id="ingStock" placeholder="Stok Awal" />
-            <input type="number" step="any" id="ingCost" placeholder="Modal / Satuan (Rp)" />
-            <input type="number" step="any" id="ingMinStock" placeholder="Batas Stok Tipis" value="100" />
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary" onclick="saveIngredient()">Simpan Bahan Baku</button>
-            <button type="button" onclick="resetIngredientForm()">Reset</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Daftar Stok Bahan Baku</h3>
-          <input type="text" id="searchIngredient" class="search-box" placeholder="Cari nama bahan baku..." oninput="renderIngredients()" />
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nama Bahan</th>
-                  <th>Stok Tersedia</th>
-                  <th>Modal / Satuan</th>
-                  <th>Nilai Stok</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="ingredientTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB RIWAYAT & LABA -->
-      <div id="riwayat" class="tab-content">
-        <div class="stats">
-          <div class="stat-box">
-            <small>Omzet Hari Ini</small>
-            <h2 id="statToday">Rp 0</h2>
-          </div>
-          <div class="stat-box">
-            <small>Total Semua Omzet</small>
-            <h2 id="statAll">Rp 0</h2>
-          </div>
-          <div class="stat-box">
-            <small>Estimasi Laba Kotor</small>
-            <h2 id="statGrossProfit">Rp 0</h2>
-          </div>
-          <div class="stat-box">
-            <small>Jumlah Transaksi</small>
-            <h2 id="statCount">0</h2>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="margin:0;">Riwayat Transaksi & Pemotongan Bahan</h3>
-            <button class="btn-primary" onclick="exportCSV()">Export CSV (Excel)</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Item Terjual</th>
-                  <th>Bahan Terpotong</th>
-                  <th>Total</th>
-                  <th>Est. Laba</th>
-                </tr>
-              </thead>
-              <tbody id="historyTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB KODE ADMIN & BACKUP -->
-      <div id="pengaturan" class="tab-content">
-        <div class="card">
-          <h3>Ubah Kode Akses Admin</h3>
-          <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">
-            Tentukan kode rahasia yang harus dimasukkan admin saat login.
-          </p>
-          <div class="form-row">
-            <input type="text" id="newAdminCode" placeholder="Kode admin baru (min. 4 karakter)" />
-            <button class="btn-primary" onclick="updateAdminCode()">Simpan Kode Admin</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Backup & Restore Data (.json)</h3>
-          <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">
-            Unduh cadangan data secara berkala atau pindahkan data antar perangkat Android, iOS, dan komputer.
-          </p>
-          <div class="form-row">
-            <button class="btn-success" onclick="exportBackup()">Download Backup (.json)</button>
-          </div>
-          <div class="form-row" style="margin-top:12px;">
-            <input type="file" id="restoreFile" accept=".json" />
-            <button class="btn-primary" onclick="importBackup()">Restore Data</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Akses Android, iOS & Reset Data</h3>
-          <ul class="help-list">
-            <li><strong>Android:</strong> Buka file/URL di Chrome $\rightarrow$ ketuk ikon titik tiga ($\vdots$) $\rightarrow$ pilih <em>Tambahkan ke Layar Utama</em>.</li>
-            <li><strong>iOS (iPhone/iPad):</strong> Buka file/URL di Safari $\rightarrow$ ketuk ikon <em>Share</em> $\rightarrow$ pilih <em>Add to Home Screen</em>.</li>
-            <li><strong>Lintas Perangkat:</strong> Gunakan fitur <em>Download Backup (.json)</em> dan <em>Restore Data</em> untuk menyalin data ke HP/iOS lain.</li>
-          </ul>
-          <div style="margin-top:14px;">
-            <button class="btn-danger" onclick="resetAllData()">Hapus Semua Data</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'kasir_gudang_pro_v1';
-    const SESSION_KEY = 'kasir_gudang_pro_logged_in_v1';
-
-    let state = loadState();
-    let cart = [];
-    let draftRecipe = [];
-
-    function defaultState() {
-      return {
-        adminCode: 'ADMIN123',
-        ingredients: [
-          { id: 'ing-1', name: 'Biji Kopi Espresso', unit: 'gr', stock: 1000, cost: 180, minStock: 150 },
-          { id: 'ing-2', name: 'Susu Segar', unit: 'ml', stock: 4000, cost: 18, minStock: 500 },
-          { id: 'ing-3', name: 'Cup Minuman 14oz', unit: 'pcs', stock: 100, cost: 650, minStock: 20 }
-        ],
-        products: [
-          {
-            id: 'prd-1',
-            code: 'MNU01',
-            name: 'Es Kopi Susu',
-            price: 18000,
-            stock: 50,
-            minStock: 5,
-            recipe: [
-              { ingredientId: 'ing-1', qty: 18 },
-              { ingredientId: 'ing-2', qty: 150 },
-              { ingredientId: 'ing-3', qty: 1 }
-            ]
-          }
-        ],
-        transactions: []
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const base = defaultState();
-          return {
-            adminCode: typeof parsed.adminCode === 'string' && parsed.adminCode.trim() ? parsed.adminCode : base.adminCode,
-            ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
-            products: Array.isArray(parsed.products) ? parsed.products : [],
-            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
-          };
-        }
-      } catch (e) {}
-      return defaultState();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    // ===== AUTENTIKASI ADMIN =====
-    function checkAuthOnLoad() {
-      const loggedIn = sessionStorage.getItem(SESSION_KEY) === 'true';
-      if (loggedIn) {
-        showApp();
-      } else {
-        showLogin();
-      }
-    }
-
-    function showLogin() {
-      document.getElementById('loginScreen').style.display = 'flex';
-      document.getElementById('appScreen').style.display = 'none';
-      document.getElementById('adminCodeInput').value = '';
-      document.getElementById('loginError').innerText = '';
-      setTimeout(() => document.getElementById('adminCodeInput').focus(), 50);
-    }
-
-    function showApp() {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('appScreen').style.display = 'block';
-      renderAll();
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const input = document.getElementById('adminCodeInput').value;
-      if (input === state.adminCode) {
-        sessionStorage.setItem(SESSION_KEY, 'true');
-        showApp();
-      } else {
-        document.getElementById('loginError').innerText = 'Kode admin salah. Silakan coba lagi.';
-      }
-    }
-
-    function logoutAdmin() {
-      sessionStorage.removeItem(SESSION_KEY);
-      cart = [];
-      showLogin();
-    }
-
-    function updateAdminCode() {
-      const nextCode = document.getElementById('newAdminCode').value.trim();
-      if (nextCode.length < 4) {
-        return alert('Kode admin minimal 4 karakter.');
-      }
-      state.adminCode = nextCode;
-      saveState();
-      document.getElementById('newAdminCode').value = '';
-      alert('Kode admin berhasil diperbarui!');
-    }
-
-    // ===== UTILITAS =====
-    function rupiah(num) {
-      return 'Rp ' + Math.round(Number(num || 0)).toLocaleString('id-ID');
-    }
-
-    function formatNum(num) {
-      return Number(num || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 });
-    }
-
-    function showTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
-      renderAll();
-    }
-
-    function renderAll() {
-      renderIngredientSelect();
-      renderDraftRecipe();
-      renderPosProducts();
-      renderCart();
-      renderWarehouse();
-      renderIngredients();
-      renderHistory();
-    }
-
-    // ===== RESEP & STOK =====
-    function getIngredient(id) {
-      return state.ingredients.find(i => i.id === id);
-    }
-
-    function calcRecipeCost(recipe = []) {
-      return recipe.reduce((sum, r) => {
-        const ing = getIngredient(r.ingredientId);
-        return sum + (ing ? Number(ing.cost || 0) * Number(r.qty || 0) : 0);
-      }, 0);
-    }
-
-    function getRecipeText(recipe = []) {
-      if (!recipe || !recipe.length) return 'Tanpa potong bahan baku';
-      return recipe.map(r => {
-        const ing = getIngredient(r.ingredientId);
-        return ing ? `${ing.name}: ${formatNum(r.qty)} ${ing.unit}` : 'Bahan terhapus';
-      }).join(' • ');
-    }
-
-    function getCartIngredientUsage() {
-      const usage = {};
-      cart.forEach(item => {
-        const prod = state.products.find(p => p.id === item.id);
-        if (!prod || !Array.isArray(prod.recipe)) return;
-        prod.recipe.forEach(r => {
-          usage[r.ingredientId] = (usage[r.ingredientId] || 0) + Number(r.qty) * item.qty;
-        });
-      });
-      return usage;
-    }
-
-    function canSellProductOneMore(productId) {
-      const prod = state.products.find(p => p.id === productId);
-      if (!prod) return { ok: false, reason: 'Produk tidak ditemukan' };
-
-      const existingCart = cart.find(c => c.id === productId);
-      const nextQty = (existingCart ? existingCart.qty : 0) + 1;
-
-      if (Number(prod.stock) > 0 && nextQty > Number(prod.stock)) {
-        return { ok: false, reason: 'Stok produk jadi tidak mencukupi!' };
-      }
-
-      if (Array.isArray(prod.recipe) && prod.recipe.length > 0) {
-        const currentUsage = getCartIngredientUsage();
-        for (const r of prod.recipe) {
-          const ing = getIngredient(r.ingredientId);
-          if (!ing) {
-            return { ok: false, reason: 'Salah satu bahan baku pada resep sudah dihapus.' };
-          }
-          const neededIfAdded = (currentUsage[r.ingredientId] || 0) + Number(r.qty);
-          if (neededIfAdded > Number(ing.stock)) {
-            return {
-              ok: false,
-              reason: `Stok bahan "${ing.name}" tidak cukup! Tersedia ${formatNum(ing.stock)} ${ing.unit}, butuh ${formatNum(neededIfAdded)} ${ing.unit}.`
-            };
-          }
-        }
-      } else if (Number(prod.stock) <= 0) {
-        return { ok: false, reason: 'Stok produk ini habis!' };
-      }
-
-      return { ok: true };
-    }
-
-    // ===== KASIR =====
-    function renderPosProducts() {
-      const q = document.getElementById('searchPos').value.toLowerCase();
-      const list = document.getElementById('posProductList');
-      const filtered = state.products.filter(p =>
-        p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)
-      );
-      if (!filtered.length) {
-        list.innerHTML = '<p style="color:#6b7280;">Produk tidak ditemukan.</p>';
-        return;
-      }
-
-      list.innerHTML = filtered.map(p => {
-        const check = canSellProductOneMore(p.id);
-        const hasRecipe = Array.isArray(p.recipe) && p.recipe.length > 0;
-        const isLow = Number(p.stock) > 0 && Number(p.stock) <= Number(p.minStock);
-
-        return `
-          <div class="product-item ${check.ok ? '' : 'disabled'}" onclick="addToCart('${p.id}')">
-            <div>
-              <h4>${p.name}</h4>
-              <div class="price">${rupiah(p.price)}</div>
-              <div class="stock ${isLow ? 'low' : ''}">Stok Jadi: ${formatNum(p.stock)}</div>
-            </div>
-            ${hasRecipe ? '<span class="badge">Potong Bahan</span>' : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addToCart(productId) {
-      const check = canSellProductOneMore(productId);
-      if (!check.ok) {
-        alert(check.reason);
-        return;
-      }
-      const prod = state.products.find(p => p.id === productId);
-      const existing = cart.find(c => c.id === productId);
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
-      }
-      renderCart();
-      renderPosProducts();
-    }
-
-    function updateCartQty(productId, delta) {
-      const item = cart.find(c => c.id === productId);
-      if (!item) return;
-
-      if (delta > 0) {
-        const check = canSellProductOneMore(productId);
-        if (!check.ok) {
-          alert(check.reason);
-          return;
-        }
-        item.qty += delta;
-      } else {
-        const nextQty = item.qty + delta;
-        if (nextQty <= 0) {
-          cart = cart.filter(c => c.id !== productId);
-        } else {
-          item.qty = nextQty;
-        }
-      }
-      renderCart();
-      renderPosProducts();
-    }
-
-    function getCartTotal() {
-      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    }
-
-    function getCartEstimatedCost() {
-      return cart.reduce((sum, item) => {
-        const prod = state.products.find(p => p.id === item.id);
-        const unitCost = prod ? calcRecipeCost(prod.recipe) : 0;
-        return sum + unitCost * item.qty;
-      }, 0);
-    }
-
-    function renderCart() {
-      const el = document.getElementById('cartList');
-      if (!cart.length) {
-        el.innerHTML = '<p style="color:#6b7280; font-size:0.9rem;">Keranjang masih kosong.</p>';
-      } else {
-        el.innerHTML = cart.map(item => `
-          <div class="cart-row">
-            <div>
-              <strong>${item.name}</strong><br>
-              <small>${rupiah(item.price)} x ${item.qty} = ${rupiah(item.price * item.qty)}</small>
-            </div>
-            <div style="display:flex; gap:4px;">
-              <button class="btn-sm" onclick="updateCartQty('${item.id}', -1)">-</button>
-              <button class="btn-sm" onclick="updateCartQty('${item.id}', 1)">+</button>
-            </div>
-          </div>
-        `).join('');
-      }
-      document.getElementById('cartTotal').innerText = rupiah(getCartTotal());
-      document.getElementById('cartEstCost').innerText = rupiah(getCartEstimatedCost());
-      calcChange();
-    }
-
-    function calcChange() {
-      const total = getCartTotal();
-      const pay = Number(document.getElementById('payAmount').value || 0);
-      const change = pay - total;
-      document.getElementById('changeAmount').innerText = change >= 0 ? rupiah(change) : 'Kurang ' + rupiah(Math.abs(change));
-    }
-
-    function clearCart() {
-      cart = [];
-      document.getElementById('payAmount').value = '';
-      renderCart();
-      renderPosProducts();
-    }
-
-    function checkout() {
-      if (!cart.length) return alert('Keranjang masih kosong!');
-      const total = getCartTotal();
-      const pay = Number(document.getElementById('payAmount').value || 0);
-      if (pay < total) return alert('Uang bayar kurang!');
-
-      const usage = getCartIngredientUsage();
-      for (const [ingId, neededQty] of Object.entries(usage)) {
-        const ing = getIngredient(ingId);
-        if (!ing || Number(ing.stock) < neededQty) {
-          return alert(`Stok bahan "${ing ? ing.name : 'tidak dikenal'}" tidak mencukupi!`);
-        }
-      }
-
-      for (const item of cart) {
-        const prod = state.products.find(p => p.id === item.id);
-        if (!prod) return alert('Produk tidak ditemukan.');
-        if (Number(prod.stock) > 0 && Number(prod.stock) < item.qty) {
-          return alert(`Stok produk jadi "${prod.name}" kurang!`);
-        }
-      }
-
-      cart.forEach(item => {
-        const prod = state.products.find(p => p.id === item.id);
-        if (prod && Number(prod.stock) > 0) {
-          prod.stock = Math.max(0, Number(prod.stock) - item.qty);
-        }
-      });
-
-      const deductedIngredients = [];
-      Object.entries(usage).forEach(([ingId, qtyUsed]) => {
-        const ing = getIngredient(ingId);
-        if (ing) {
-          ing.stock = Math.max(0, Number(ing.stock) - Number(qtyUsed));
-          deductedIngredients.push({
-            ingredientId: ing.id,
-            name: ing.name,
-            unit: ing.unit,
-            qty: qtyUsed,
-            costTotal: Number(qtyUsed) * Number(ing.cost || 0)
-          });
-        }
-      });
-
-      const estCost = deductedIngredients.reduce((s, d) => s + d.costTotal, 0);
-
-      state.transactions.unshift({
-        id: Date.now().toString(),
-        date: new Date().toISOString(),
-        items: cart.map(c => ({ ...c })),
-        deductedIngredients,
-        total,
-        estCost,
-        grossProfit: total - estCost,
-        pay,
-        change: pay - total
-      });
-
-      saveState();
-      clearCart();
-      renderAll();
-      alert('Transaksi berhasil disimpan! Stok menu & bahan baku telah terpotong.');
-    }
-
-    // ===== RESEP & MENU =====
-    function renderIngredientSelect() {
-      const sel = document.getElementById('recipeIngSelect');
-      if (!state.ingredients.length) {
-        sel.innerHTML = '<option value="">-- Belum ada bahan baku --</option>';
-        return;
-      }
-      sel.innerHTML = '<option value="">-- Pilih Bahan Baku --</option>' + state.ingredients.map(ing =>
-        `<option value="${ing.id}">${ing.name} (Stok: ${formatNum(ing.stock)} ${ing.unit})</option>`
-      ).join('');
-    }
-
-    function addRecipeItem() {
-      const ingId = document.getElementById('recipeIngSelect').value;
-      const qty = Number(document.getElementById('recipeQtyInput').value);
-      if (!ingId) return alert('Pilih bahan baku terlebih dahulu!');
-      if (!qty || isNaN(qty) || qty <= 0) return alert('Masukkan jumlah potong yang valid (> 0)!');
-
-      const existing = draftRecipe.find(r => r.ingredientId === ingId);
-      if (existing) {
-        existing.qty = Number(existing.qty) + qty;
-      } else {
-        draftRecipe.push({ ingredientId: ingId, qty });
-      }
-      document.getElementById('recipeQtyInput').value = '';
-      renderDraftRecipe();
-    }
-
-    function removeRecipeItem(ingId) {
-      draftRecipe = draftRecipe.filter(r => r.ingredientId !== ingId);
-      renderDraftRecipe();
-    }
-
-    function renderDraftRecipe() {
-      const box = document.getElementById('currentRecipeList');
-      if (!draftRecipe.length) {
-        box.innerHTML = '<span style="font-size:0.82rem; color:#6b7280;">Belum ada bahan baku di resep produk ini.</span>';
-      } else {
-        box.innerHTML = draftRecipe.map(r => {
-          const ing = getIngredient(r.ingredientId);
-          const label = ing ? `${ing.name}: ${formatNum(r.qty)} ${ing.unit}` : 'Bahan terhapus';
-          return `
-            <span class="recipe-chip">
-              ${label}
-              <button type="button" class="btn-danger btn-sm" onclick="removeRecipeItem('${r.ingredientId}')">x</button>
-            </span>
-          `;
-        }).join('');
-      }
-      document.getElementById('formEstCost').innerText = rupiah(calcRecipeCost(draftRecipe));
-    }
-
-    function saveProduct() {
-      const id = document.getElementById('editId').value;
-      const code = document.getElementById('prodCode').value.trim() || 'MNU-' + Date.now().toString().slice(-4);
-      const name = document.getElementById('prodName').value.trim();
-      const price = Number(document.getElementById('prodPrice').value);
-      const stock = Number(document.getElementById('prodStock').value || 0);
-      const minStock = Number(document.getElementById('prodMinStock').value || 5);
-
-      if (!name || isNaN(price) || price < 0) {
-        return alert('Nama produk dan harga jual wajib diisi dengan benar!');
-      }
-
-      const recipeCopy = draftRecipe.map(r => ({ ingredientId: r.ingredientId, qty: Number(r.qty) }));
-
-      if (id) {
-        const idx = state.products.findIndex(p => p.id === id);
-        if (idx > -1) {
-          state.products[idx] = { id, code, name, price, stock, minStock, recipe: recipeCopy };
-        }
-      } else {
-        state.products.push({
-          id: Date.now().toString(),
-          code,
-          name,
-          price,
-          stock,
-          minStock,
-          recipe: recipeCopy
-        });
-      }
-
-      saveState();
-      resetProductForm();
-      renderAll();
-    }
-
-    function editProduct(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('editId').value = p.id;
-      document.getElementById('prodCode').value = p.code;
-      document.getElementById('prodName').value = p.name;
-      document.getElementById('prodPrice').value = p.price;
-      document.getElementById('prodStock').value = p.stock;
-      document.getElementById('prodMinStock').value = p.minStock;
-      draftRecipe = Array.isArray(p.recipe) ? p.recipe.map(r => ({ ...r })) : [];
-      document.getElementById('formTitle').innerText = 'Edit Produk & Resep: ' + p.name;
-      renderDraftRecipe();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function restockProduct(id) {
-      const qty = Number(prompt('Masukkan jumlah penambahan stok produk jadi:', '10'));
-      if (!qty || isNaN(qty) || qty <= 0) return;
-      const p = state.products.find(x => x.id === id);
-      if (p) {
-        p.stock = Number(p.stock) + qty;
-        saveState();
-        renderAll();
-      }
-    }
-
-    function deleteProduct(id) {
-      if (!confirm('Yakin hapus produk ini?')) return;
-      state.products = state.products.filter(p => p.id !== id);
-      cart = cart.filter(c => c.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function resetProductForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('prodCode').value = '';
-      document.getElementById('prodName').value = '';
-      document.getElementById('prodPrice').value = '';
-      document.getElementById('prodStock').value = '0';
-      document.getElementById('prodMinStock').value = '5';
-      draftRecipe = [];
-      document.getElementById('formTitle').innerText = 'Tambah Produk / Menu Baru';
-      renderDraftRecipe();
-    }
-
-    function renderWarehouse() {
-      const q = document.getElementById('searchWarehouse').value.toLowerCase();
-      const tbody = document.getElementById('warehouseTable');
-      const filtered = state.products.filter(p =>
-        p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)
-      );
-      tbody.innerHTML = filtered.map(p => {
-        const isLow = Number(p.stock) > 0 && Number(p.stock) <= Number(p.minStock);
-        const estCost = calcRecipeCost(p.recipe);
-        return `
-          <tr>
-            <td>${p.code}</td>
-            <td>
-              <strong>${p.name}</strong>
-              <div class="recipe-list-small">${getRecipeText(p.recipe)} ${estCost > 0 ? `(Modal: ${rupiah(estCost)})` : ''}</div>
-            </td>
-            <td>${rupiah(p.price)}</td>
-            <td class="${isLow ? 'stock low' : ''}">${formatNum(p.stock)}</td>
-            <td>
-              <button class="btn-success btn-sm" onclick="restockProduct('${p.id}')">+ Stok</button>
-              <button class="btn-warning btn-sm" onclick="editProduct('${p.id}')">Edit</button>
-              <button class="btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // ===== BAHAN BAKU =====
-    function saveIngredient() {
-      const id = document.getElementById('editIngId').value;
-      const name = document.getElementById('ingName').value.trim();
-      const unit = document.getElementById('ingUnit').value.trim() || 'pcs';
-      const stock = Number(document.getElementById('ingStock').value);
-      const cost = Number(document.getElementById('ingCost').value || 0);
-      const minStock = Number(document.getElementById('ingMinStock').value || 0);
-
-      if (!name || isNaN(stock) || stock < 0) {
-        return alert('Nama bahan baku dan stok awal wajib diisi dengan benar!');
-      }
-
-      if (id) {
-        const idx = state.ingredients.findIndex(i => i.id === id);
-        if (idx > -1) {
-          state.ingredients[idx] = { id, name, unit, stock, cost, minStock };
-        }
-      } else {
-        state.ingredients.push({
-          id: 'ing-' + Date.now().toString(),
-          name,
-          unit,
-          stock,
-          cost,
-          minStock
-        });
-      }
-
-      saveState();
-      resetIngredientForm();
-      renderAll();
-    }
-
-    function editIngredient(id) {
-      const ing = state.ingredients.find(x => x.id === id);
-      if (!ing) return;
-      document.getElementById('editIngId').value = ing.id;
-      document.getElementById('ingName').value = ing.name;
-      document.getElementById('ingUnit').value = ing.unit;
-      document.getElementById('ingStock').value = ing.stock;
-      document.getElementById('ingCost').value = ing.cost;
-      document.getElementById('ingMinStock').value = ing.minStock;
-      document.getElementById('ingFormTitle').innerText = 'Edit Bahan Baku: ' + ing.name;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function restockIngredient(id) {
-      const ing = state.ingredients.find(x => x.id === id);
-      if (!ing) return;
-      const qty = Number(prompt(`Tambah stok ${ing.name} (${ing.unit}):`, '500'));
-      if (!qty || isNaN(qty) || qty <= 0) return;
-      ing.stock = Number(ing.stock) + qty;
-      saveState();
-      renderAll();
-    }
-
-    function deleteIngredient(id) {
-      if (!confirm('Yakin hapus bahan baku ini?')) return;
-      state.ingredients = state.ingredients.filter(i => i.id !== id);
-      state.products.forEach(p => {
-        if (Array.isArray(p.recipe)) {
-          p.recipe = p.recipe.filter(r => r.ingredientId !== id);
-        }
-      });
-      draftRecipe = draftRecipe.filter(r => r.ingredientId !== id);
-      saveState();
-      renderAll();
-    }
-
-    function resetIngredientForm() {
-      document.getElementById('editIngId').value = '';
-      document.getElementById('ingName').value = '';
-      document.getElementById('ingUnit').value = 'gr';
-      document.getElementById('ingStock').value = '';
-      document.getElementById('ingCost').value = '';
-      document.getElementById('ingMinStock').value = '100';
-      document.getElementById('ingFormTitle').innerText = 'Tambah Bahan Baku';
-    }
-
-    function renderIngredients() {
-      const q = document.getElementById('searchIngredient').value.toLowerCase();
-      const tbody = document.getElementById('ingredientTable');
-      const filtered = state.ingredients.filter(i => i.name.toLowerCase().includes(q));
-
-      tbody.innerHTML = filtered.map(ing => {
-        const isLow = Number(ing.stock) <= Number(ing.minStock);
-        const stockValue = Number(ing.stock || 0) * Number(ing.cost || 0);
-        return `
-          <tr>
-            <td><strong>${ing.name}</strong></td>
-            <td class="${isLow ? 'stock low' : ''}">${formatNum(ing.stock)} ${ing.unit} ${isLow ? '(Menipis)' : ''}</td>
-            <td>${rupiah(ing.cost)} / ${ing.unit}</td>
-            <td>${rupiah(stockValue)}</td>
-            <td>
-              <button class="btn-success btn-sm" onclick="restockIngredient('${ing.id}')">+ Masuk</button>
-              <button class="btn-warning btn-sm" onclick="editIngredient('${ing.id}')">Edit</button>
-              <button class="btn-danger btn-sm" onclick="deleteIngredient('${ing.id}')">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // ===== RIWAYAT & LABA =====
-    function renderHistory() {
-      const todayStr = new Date().toISOString().slice(0, 10);
-      let todayTotal = 0;
-      let allTotal = 0;
-      let allProfit = 0;
-
-      state.transactions.forEach(t => {
-        const profit = typeof t.grossProfit === 'number' ? t.grossProfit : (t.total - (t.estCost || 0));
-        allTotal += Number(t.total || 0);
-        allProfit += Number(profit || 0);
-        if (t.date && t.date.slice(0, 10) === todayStr) {
-          todayTotal += Number(t.total || 0);
-        }
-      });
-
-      document.getElementById('statToday').innerText = rupiah(todayTotal);
-      document.getElementById('statAll').innerText = rupiah(allTotal);
-      document.getElementById('statGrossProfit').innerText = rupiah(allProfit);
-      document.getElementById('statCount').innerText = state.transactions.length;
-
-      const tbody = document.getElementById('historyTable');
-      tbody.innerHTML = state.transactions.map(t => {
-        const dateFmt = new Date(t.date).toLocaleString('id-ID');
-        const itemsStr = (t.items || []).map(i => `${i.name} (${i.qty})`).join(', ');
-        const dedStr = (t.deductedIngredients && t.deductedIngredients.length)
-          ? t.deductedIngredients.map(d => `${d.name}: -${formatNum(d.qty)} ${d.unit}`).join('<br>')
-          : '<span style="color:#6b7280;">-</span>';
-        const profit = typeof t.grossProfit === 'number' ? t.grossProfit : (t.total - (t.estCost || 0));
-
-        return `
-          <tr>
-            <td>${dateFmt}</td>
-            <td>${itemsStr}</td>
-            <td style="font-size:0.82rem;">${dedStr}</td>
-            <td><strong>${rupiah(t.total)}</strong></td>
-            <td style="color:var(--success); font-weight:600;">${rupiah(profit)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function exportCSV() {
-      let csv = 'Waktu,Item,Bahan Terpotong,Total,Est HPP,Est Laba\n';
-      state.transactions.forEach(t => {
-        const d = new Date(t.date).toLocaleString('id-ID').replace(/,/g, '');
-        const items = (t.items || []).map(i => `${i.name} x${i.qty}`).join(' | ');
-        const ded = (t.deductedIngredients || []).map(x => `${x.name} -${x.qty}${x.unit}`).join(' | ');
-        const cost = t.estCost || 0;
-        const profit = typeof t.grossProfit === 'number' ? t.grossProfit : (t.total - cost);
-        csv += `"${d}","${items}","${ded}",${t.total},${cost},${profit}\n`;
-      });
-      downloadFile(csv, 'laporan-kasir-bahan.csv', 'text/csv');
-    }
-
-    // ===== BACKUP, RESTORE & RESET =====
-    function exportBackup() {
-      const json = JSON.stringify(state, null, 2);
-      const date = new Date().toISOString().slice(0, 10);
-      downloadFile(json, `backup-kasir-gudang-${date}.json`, 'application/json');
-    }
-
-    function importBackup() {
-      const fileInput = document.getElementById('restoreFile');
-      const file = fileInput.files[0];
-      if (!file) return alert('Pilih file backup (.json) terlebih dahulu!');
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed.products) || !Array.isArray(parsed.transactions)) {
-            throw new Error('Format file tidak sesuai');
-          }
-          state = {
-            adminCode: typeof parsed.adminCode === 'string' && parsed.adminCode.trim() ? parsed.adminCode : state.adminCode,
-            ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
-            products: parsed.products,
-            transactions: parsed.transactions
-          };
-          saveState();
-          renderAll();
-          alert('Data berhasil di-restore!');
-        } catch (err) {
-          alert('File backup tidak valid!');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetAllData() {
-      if (!confirm('Yakin hapus SEMUA data (kode admin akan kembali ke ADMIN123)?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = defaultState();
-      cart = [];
-      draftRecipe = [];
-      saveState();
-      renderAll();
-      alert('Semua data sudah direset.');
-    }
-
-    function downloadFile(content, filename, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    checkAuthOnLoad();
-  </script>
-</body>
-</html>
+        <!-- Header -->
+        <header>
+            <div class="brand">PLATO EXPERIMENTAL</div>
+            <div class="badge">Mixology Lab</div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Alchemy in Every Glass.</h1>
+            <p>Eksplorasi rasa berbasis fermentasi, ekstraksi botani, dan mixology modern. Dirancang dari riset dapur menuju pengalaman minum yang berbeda.</p>
+        </section>
+
+        <!-- Link-in-Bio / Social Actions (Ganti '#' dengan link asli kamu) -->
+        <section class="action-links">
+            <a href="https://instagram.com/USERNAME_KAMU" target="_blank" class="btn btn-primary">
+                Follow di Instagram (@plato.experimental)
+            </a>
+            <a href="
