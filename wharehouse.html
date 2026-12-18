@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gudang Bahan Baku, HPP & Tagihan Bulanan</title>
+  <style>
+    :root {
+      --bg-start: #fff0f6;
+      --bg-end: #ffd6e7;
+      --card-bg: #ffffff;
+      --primary: #d63384;
+      --primary-hover: #b8256f;
+      --accent: #fce4ec;
+      --accent-soft: #fff6fa;
+      --text-main: #3d1c2e;
+      --text-muted: #7a4b63;
+      --border: #f5c2d7;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text-main);
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    h1 { text-align: center; color: var(--primary); margin: 0 0 6px; font-size: 1.8rem; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subtitle { text-align: center; color: var(--text-muted); margin: 0 0 10px; font-size: 0.94rem; }
+    .sync-status { text-align: center; margin-bottom: 18px; }
+
+    .sync-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #ffe3f0;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(214, 51, 132, 0.12);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--accent-soft);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .form-grid, .toolbar-grid { grid-template-columns: 1fr; }
+    }
+
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff9fb;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus, select:focus { border-color: var(--primary); background: #fff; }
+
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 12px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff0f6; color: var(--primary); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 8px; font-size: 0.78rem; border-radius: 7px; }
+    .btn-take { background: var(--primary); color: #fff; }
+    .btn-edit { background: #ffe3f0; color: var(--primary); }
+    .btn-delete { background: #ffebe9; color: #c92a2a; }
+
+    .preview-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .preview-price { font-weight: 700; color: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+    .badge {
+      background: #fff0f6;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .empty-state { text-align: center; color: var(--text-muted); padding: 18px; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .summary-box {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .summary-box .val { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+
+    /* Area cetak struk */
+    #receiptModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 28, 46, 0.55);
+      z-index: 999;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .receipt-paper {
+      max-width: 520px;
+      margin: 24px auto;
+      background: #fff;
+      color: #222;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .receipt-header { text-align: center; border-bottom: 2px dashed #d63384; padding-bottom: 12px; margin-bottom: 14px; }
+    .receipt-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; border-top: 2px solid #222; padding-top: 10px; margin-top: 12px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal { position: static; background: none; padding: 0; }
+      .receipt-paper { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Gudang Bahan Baku & Tagihan Bulanan</h1>
+  <p class="subtitle">Auto-save real-time • Ambil stok sekali klik • Rekap akhir bulan & cetak struk tagihan</p>
+  <div class="sync-status"><span class="sync-badge" id="syncBadge">Menghubungkan ke Firebase...</span></div>
+
+  <!-- 1. INPUT / AUTO-SAVE GUDANG -->
+  <div class="card">
+    <h2 id="formHeading">Input Bahan Baku Baru</h2>
+    <form id="itemForm">
+      <input type="hidden" id="editId" value="">
+      <div class="form-grid">
+        <div>
+          <label for="name">Nama Bahan</label>
+          <input type="text" id="name" placeholder="Contoh: Daging Sapi" required>
+        </div>
+        <div>
+          <label for="price">Harga Beli (Rp)</label>
+          <input type="number" id="price" min="0" step="any" placeholder="120000" required>
+        </div>
+        <div>
+          <label for="qty">Stok / Jumlah</label>
+          <input type="number" id="qty" min="0" step="any" placeholder="1" required>
+        </div>
+        <div>
+          <label for="unit">Satuan</label>
+          <select id="unit">
+            <option value="kg">Kilogram (kg)</option>
+            <option value="gram">Gram (g)</option>
+            <option value="liter">Liter (L)</option>
+            <option value="ml">Mililiter (ml)</option>
+            <option value="pcs">Pcs / Buah</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-box">
+        <span>Estimasi harga per satuan terkecil (HPP):</span>
+        <span class="preview-price" id="livePreview">Rp 0 / gram</span>
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">Simpan ke Gudang</button>
+    </form>
+  </div>
+
+  <!-- 2. DAFTAR GUDANG & PENGAMBILAN SEKALI KLIK -->
+  <div class="card">
+    <h2>Daftar Stok & Pengambilan Cepat</h2>
+    <div class="toolbar-grid">
+      <div>
+        <label for="companyInput">Perusahaan Pengambil (untuk log & tagihan)</label>
+        <input type="text" id="companyInput" placeholder="Contoh: PT Sumber Rasa / Cruz Burger">
+      </div>
+      <div>
+        <label for="quickAmountInput">Nominal Ambil Custom</label>
+        <input type="number" id="quickAmountInput" value="500" min="0.01" step="any">
+      </div>
+      <div>
+        <label for="quickUnitSelect">Satuan Ambil Custom</label>
+        <select id="quickUnitSelect">
+          <option value="gram">gram</option>
+          <option value="kg">kg</option>
+          <option value="ml">ml</option>
+          <option value="liter">liter</option>
+          <option value="pcs">pcs</option>
+        </select>
+      </div>
+      <div>
+        <input type="text" id="searchInput" placeholder="Cari bahan...">
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Bahan</th>
+            <th>Stok</th>
+            <th>Harga/Satuan Kecil</th>
+            <th>Ambil Sekali Klik</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. REKAP AKHIR BULAN & CETAK STRUK TAGIHAN -->
+  <div class="card">
+    <h2>
+      <span>Rekap Akhir Bulan & Penagihan Perusahaan</span>
+      <button type="button" class="btn btn-take" id="openReceiptBtn">Cetak Struk Tagihan</button>
+    </h2>
+
+    <div class="form-grid" style="grid-template-columns: 1fr 1.5fr 1fr;">
+      <div>
+        <label for="reportMonth">Periode Bulan</label>
+        <input type="month" id="reportMonth">
+      </div>
+      <div>
+        <label for="reportCompany">Filter Perusahaan</label>
+        <select id="reportCompany">
+          <option value="ALL">Semua Perusahaan</option>
+        </select>
+      </div>
+      <div>
+        <label for="closingNote">Catatan Akhir Bulan</label>
+        <input type="text" id="closingNote" placeholder="Contoh: Tagihan jatuh tempo tgl 5">
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <div class="summary-box">
+        <div style="font-size:0.8rem;color:var(--text-muted);">Total Transaksi Ambil</div>
+        <div class="val" id="summaryTxCount">0</div>
+      </div>
+      <div class="summary-box">
+        <div style="font-size:0.8rem;color:var(--text-muted);">Total Tagihan Akhir Bulan</div>
+        <div class="val" id="summaryTotalBill">Rp 0</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Perusahaan</th>
+            <th>Bahan</th>
+            <th>Jumlah Diambil</th>
+            <th>Subtotal Tagihan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL STRUK TAGIHAN -->
+<div id="receiptModal">
+  <div class="receipt-paper">
+    <div class="receipt-header">
+      <h3 style="margin:0;color:#d63384;">STRUK TAGIHAN BAHAN BAKU</h3>
+      <div id="rcpPeriod" style="font-size:0.88rem;color:#555;margin-top:4px;"></div>
+      <div id="rcpCompany" style="font-weight:700;margin-top:4px;"></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th style="text-align:right;">Tagihan</th>
+        </tr>
+      </thead>
+      <tbody id="rcpRows"></tbody>
+    </table>
+    <div class="receipt-total">
+      <span>TOTAL TAGIHAN</span>
+      <span id="rcpTotal">Rp 0</span>
+    </div>
+    <p id="rcpNote" style="font-size:0.84rem;color:#555;margin-top:12px;"></p>
+    <div class="actions no-print" style="margin-top:16px;justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" id="closeReceiptBtn">Tutup</button>
+      <button type="button" class="btn btn-take" onclick="window.print()">Print / Simpan PDF</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // GANTI dengan konfigurasi Firebase Console Anda
+  const firebaseConfig = {
+    apiKey: "ISI_API_KEY_ANDA",
+    authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://ISI_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "ISI_PROJECT_ID",
+    storageBucket: "ISI_PROJECT_ID.appspot.com",
+    messagingSenderId: "ISI_SENDER_ID",
+    appId: "ISI_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const itemsRef = ref(db, "gudang_bahan_baku");
+  const logsRef = ref(db, "log_pengambilan");
+
+  const syncBadge = document.getElementById("syncBadge");
+  const form = document.getElementById("itemForm");
+  const formHeading = document.getElementById("formHeading");
+  const editIdInput = document.getElementById("editId");
+  const nameInput = document.getElementById("name");
+  const priceInput = document.getElementById("price");
+  const qtyInput = document.getElementById("qty");
+  const unitSelect = document.getElementById("unit");
+  const livePreview = document.getElementById("livePreview");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const companyInput = document.getElementById("companyInput");
+  const quickAmountInput = document.getElementById("quickAmountInput");
+  const quickUnitSelect = document.getElementById("quickUnitSelect");
+  const searchInput = document.getElementById("searchInput");
+  const stockBody = document.getElementById("stockBody");
+
+  const reportMonth = document.getElementById("reportMonth");
+  const reportCompany = document.getElementById("reportCompany");
+  const closingNote = document.getElementById("closingNote");
+  const logsBody = document.getElementById("logsBody");
+  const summaryTxCount = document.getElementById("summaryTxCount");
+  const summaryTotalBill = document.getElementById("summaryTotalBill");
+
+  const receiptModal = document.getElementById("receiptModal");
+  const openReceiptBtn = document.getElementById("openReceiptBtn");
+  const closeReceiptBtn = document.getElementById("closeReceiptBtn");
+
+  reportMonth.value = new Date().toISOString().slice(0, 7);
+
+  let items = [];
+  let logs = [];
+  let autoSaveTimer = null;
+
+  function toSmall(qty, unit) {
+    const n = Number(qty) || 0;
+    if (unit === "kg") return { amount: n * 1000, smallUnit: "gram" };
+    if (unit === "liter") return { amount: n * 1000, smallUnit: "ml" };
+    if (unit === "gram") return { amount: n, smallUnit: "gram" };
+    if (unit === "ml") return { amount: n, smallUnit: "ml" };
+    return { amount: n, smallUnit: "pcs" };
+  }
+
+  function fromSmall(amount, unit) {
+    if (unit === "kg") return amount / 1000;
+    if (unit === "liter") return amount / 1000;
+    return amount;
+  }
+
+  function unitPriceSmall(item) {
+    const conv = toSmall(item.qty || 1, item.unit);
+    const denom = conv.amount > 0 ? conv.amount : 1;
+    return { value: (Number(item.price) || 0) / denom, label: conv.smallUnit };
+  }
+
+  function rp(num) {
+    return "Rp " + (Number(num) || 0).toLocaleString("id-ID", { maximumFractionDigits: 0 });
+  }
+
+  function updatePreview() {
+    const conv = toSmall(qtyInput.value || 1, unitSelect.value);
+    const val = (Number(priceInput.value) || 0) / (conv.amount || 1);
+    livePreview.textContent = `${rp(val)} / ${conv.smallUnit}`;
+  }
+
+  [priceInput, qtyInput, unitSelect].forEach(el => {
+    el.addEventListener("input", () => {
+      updatePreview();
+      if (editIdInput.value) {
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(saveEditedItem, 400);
+      }
+    });
+  });
+
+  nameInput.addEventListener("input", () => {
+    if (editIdInput.value) {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(saveEditedItem, 400);
+    }
+  });
+
+  async function saveEditedItem() {
+    const id = editIdInput.value;
+    if (!id || !nameInput.value.trim()) return;
+    const nowStr = new Date().toLocaleString("id-ID");
+    await update(ref(db, `gudang_bahan_baku/${id}`), {
+      name: nameInput.value.trim(),
+      price: Number(priceInput.value) || 0,
+      qty: Number(qtyInput.value) || 0,
+      unit: unitSelect.value,
+      updatedAt: nowStr
+    });
+    syncBadge.textContent = `Auto-save ${nowStr}`;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      name: nameInput.value.trim(),
+      price: Number(priceInput.value) || 0,
+      qty: Number(qtyInput.value) || 0,
+      unit: unitSelect.value,
+      updatedAt: new Date().toLocaleString("id-ID"),
+      timestamp: Date.now()
+    };
+    await push(itemsRef, payload);
+    editIdInput.value = "";
+    formHeading.textContent = "Input Bahan Baku Baru";
+    submitBtn.textContent = "Simpan ke Gudang";
+    form.reset();
+    updatePreview();
+  });
+
+  window.editStock = function(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    editIdInput.value = item.id;
+    nameInput.value = item.name;
+    priceInput.value = item.price;
+    qtyInput.value = item.qty;
+    unitSelect.value = item.unit;
+    formHeading.textContent = `Edit (Auto-Save Aktif): ${item.name}`;
+    submitBtn.textContent = "Simpan Sebagai Item Baru";
+    updatePreview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.deleteStock = async function(id) {
+    if (!confirm("Hapus bahan ini dari gudang?")) return;
+    await remove(ref(db, `gudang_bahan_baku/${id}`));
+  };
+
+  // Pengambilan sekali klik tanpa input ulang
+  window.takeStock = async function(id, mode) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+
+    const company = (companyInput.value || "Umum").trim();
+    const unitInfo = unitPriceSmall(item);
+
+    let takeAmount = 0;
+    let takeUnit = unitInfo.label;
+
+    if (mode === "100g") { takeAmount = 100; takeUnit = "gram"; }
+    else if (mode === "1kg") { takeAmount = 1000; takeUnit = "gram"; }
+    else if (mode === "1pcs") { takeAmount = 1; takeUnit = "pcs"; }
+    else {
+      takeAmount = toSmall(quickAmountInput.value, quickUnitSelect.value).amount;
+      takeUnit = toSmall(quickAmountInput.value, quickUnitSelect.value).smallUnit;
+    }
+
+    if (takeAmount <= 0) return;
+
+    const currentSmall = toSmall(item.qty, item.unit).amount;
+    const nextSmall = Math.max(0, currentSmall - takeAmount);
+    const nextQty = Number(fromSmall(nextSmall, item.unit).toFixed(4));
+    const subtotal = takeAmount * unitInfo.value;
+
+    const now = new Date();
+    await update(ref(db, `gudang_bahan_baku/${id}`), {
+      qty: nextQty,
+      updatedAt: now.toLocaleString("id-ID")
+    });
+
+    await push(logsRef, {
+      itemId: id,
+      itemName: item.name,
+      company,
+      amountSmall: takeAmount,
+      unitSmall: takeUnit,
+      unitPrice: unitInfo.value,
+      subtotal,
+      month: now.toISOString().slice(0, 7),
+      dateStr: now.toLocaleString("id-ID"),
+      timestamp: Date.now()
+    });
+  };
+
+  window.deleteLog = async function(id) {
+    if (!confirm("Hapus catatan pengambilan ini?")) return;
+    await remove(ref(db, `log_pengambilan/${id}`));
+  };
+
+  function renderStock() {
+    const q = searchInput.value.toLowerCase();
+    const list = items.filter(i => i.name.toLowerCase().includes(q));
+    if (!list.length) {
+      stockBody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada bahan baku.</td></tr>`;
+      return;
+    }
+    stockBody.innerHTML = list.map(item => {
+      const up = unitPriceSmall(item);
+      const isWeight = up.label === "gram";
+      const isPcs = up.label === "pcs";
+      return `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.qty} ${item.unit}</td>
+          <td><span class="badge">${rp(up.value)} / ${up.label}</span></td>
+          <td class="actions">
+            ${isWeight ? `
+              <button class="btn btn-sm
